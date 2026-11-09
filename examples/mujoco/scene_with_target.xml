@@ -1,0 +1,12 @@
+<mujoco model="panda_scene_with_target">
+  <include file="scene.xml"/>
+
+  <worldbody>
+    <body name="target" mocap="true" pos="0.5 0.0 0.5">
+      <geom name="target_geom" type="sphere" size="0.035"
+            rgba="1.0 0.15 0.15 0.65"
+            contype="0" conaffinity="0" group="2"/>
+      <site name="target_site" type="sphere" size="0.008" rgba="1 1 0 1"/>
+    </body>
+  </worldbody>
+</mujoco>

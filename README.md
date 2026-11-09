@@ -194,6 +194,15 @@ Then open **http://localhost:8080** in your browser.
 
 ---
 
+## MuJoCo Simulation (Franka Panda + PUMA 560)
+
+Velocity-control (resolved-rate) demos in MuJoCo that compare J-PARSE with the pseudo-inverse and damped
+least squares on a Franka Panda and a PUMA 560: drag the target through a singularity or past the arm's
+reach and watch the commanded joint speeds. Setup, demos and Docker instructions are in
+[examples/mujoco/README.md](examples/mujoco/README.md).
+
+---
+
 ## API Reference
 
 See [API_REFERENCE.md](API_REFERENCE.md) for the full API documentation, including:

@@ -1,0 +1,58 @@
+<mujoco model="puma560">
+  <compiler angle="radian" meshdir="meshes" texturedir="textures" autolimits="true"/>
+  <option gravity="0 0 -9.81" timestep="0.002"/>
+  <default>
+    <joint type="hinge" limited="true"/>
+    <geom type="mesh" contype="0" conaffinity="0" group="1"/>
+  </default>
+  <asset>
+    <mesh name="link1_mesh" file="puma_link1.stl" scale="0.0254 0.0254 0.0254"/>
+    <mesh name="link2_mesh" file="puma_link2.stl" scale="0.0254 0.0254 0.0254"/>
+    <mesh name="link3_mesh" file="puma_link3.stl" scale="0.0254 0.0254 0.0254"/>
+    <mesh name="link4_mesh" file="puma_link4.stl" scale="0.0254 0.0254 0.0254"/>
+    <mesh name="link5_mesh" file="puma_link5.stl" scale="0.0254 0.0254 0.0254"/>
+    <mesh name="link6_mesh" file="puma_link6.stl" scale="0.0254 0.0254 0.0254"/>
+    <mesh name="link7_mesh" file="puma_link7.stl" scale="0.0254 0.0254 0.0254"/>
+    <material name="body" rgba="0.13 0.13 0.14 1" specular="0.15" shininess="0.2"/>
+    <material name="base" rgba="0.20 0.20 0.21 1" specular="0.15" shininess="0.2"/>
+    <material name="wrist" rgba="0.07 0.07 0.07 1" specular="0.15" shininess="0.2"/>
+  </asset>
+  <worldbody>
+    <body name="link1">
+      <geom mesh="link1_mesh" pos="0 0 0" quat="0.707107 0 0 0.707107" material="base"/>
+      <body name="link2" pos="0 0 0.6718" quat="0.707107 0.707107 0 0">
+        <joint name="j1" axis="0 1 0" range="-2.79253 2.79253" armature="0.784" damping="5.802"/>
+        <geom mesh="link2_mesh" pos="0 0 -0.1" quat="1 0 0 0" material="base" mass="10.0"/>
+        <body name="link3" pos="0 0 0" quat="1 0 0 0">
+          <joint name="j2" axis="0 0 1" range="-1.91986 1.91986" armature="2.325" damping="9.498"/>
+          <geom mesh="link3_mesh" pos="0 0 0.1936" quat="1 0 0 0" material="body" mass="17.4"/>
+          <body name="link4" pos="0.4318 -0.0203 0.1501" quat="0.707107 0 0 -0.707107">
+            <joint name="j3" axis="0 0 1" range="-2.35619 2.35619" armature="0.577" damping="3.981"/>
+            <geom mesh="link4_mesh" pos="0 0 0" quat="1 0 0 0" material="body" mass="4.8"/>
+            <body name="link5" pos="0 0 0" quat="0.5 0.5 0.5 0.5">
+              <joint name="j4" axis="0 0 1" range="-4.64258 4.64258" armature="0.1908" damping="0.4117"/>
+              <geom mesh="link5_mesh" pos="0 0 0.3621" quat="0.707107 0 0 0.707107" material="body" mass="0.82"/>
+              <body name="link6" pos="0 0 0.4331" quat="0.707107 0.707107 0 0">
+                <joint name="j5" axis="0 0 1" range="-1.74533 1.74533" armature="0.1707" damping="0.4272"/>
+                <geom mesh="link6_mesh" pos="0 0 0" quat="1.26918e-09 0.707107 0.707107 1.26918e-09" material="wrist" mass="0.34"/>
+                <body name="link7" pos="0 0.0558 0" quat="0.707107 -0.707107 0 0">
+                  <joint name="j6" axis="0 0 1" range="-4.64258 4.64258" armature="0.1941" damping="0.2158"/>
+                  <geom mesh="link7_mesh" pos="0 0 -0.01" quat="1 0 0 0" material="wrist" mass="0.09"/>
+                  <site name="flange" pos="0 0 0" size="0.005" rgba="1 1 0 1"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <velocity name="j1_vel" joint="j1" kv="300.0"/>
+    <velocity name="j2_vel" joint="j2" kv="300.0"/>
+    <velocity name="j3_vel" joint="j3" kv="300.0"/>
+    <velocity name="j4_vel" joint="j4" kv="30.0"/>
+    <velocity name="j5_vel" joint="j5" kv="30.0"/>
+    <velocity name="j6_vel" joint="j6" kv="30.0"/>
+  </actuator>
+</mujoco>

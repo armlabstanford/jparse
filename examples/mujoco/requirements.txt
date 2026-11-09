@@ -1,0 +1,3 @@
+# Python 3.10-3.12 (tested on 3.11)
+mujoco==3.2.3
+numpy==1.26.4
